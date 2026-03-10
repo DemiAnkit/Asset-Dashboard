@@ -111,6 +111,7 @@ export default function DashboardPage() {
             goldPrice={goldPrice}
             silverPrice={silverPrice}
             platinumPrice={platinumPrice}
+            prices={prices}
           />
         )}
 

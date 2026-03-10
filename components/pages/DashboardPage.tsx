@@ -6,12 +6,21 @@ type DashboardPageProps = {
   goldPrice: number;
   silverPrice: number;
   platinumPrice: number;
+  prices: {
+    gold: number;
+    silver: number;
+    platinum: number;
+    goldChange: number;
+    silverChange: number;
+    platinumChange: number;
+  };
 };
 
 export default function DashboardPage({
   goldPrice,
   silverPrice,
   platinumPrice,
+  prices,
 }: DashboardPageProps) {
   const { assets } = useAssets(goldPrice, silverPrice, platinumPrice);
 
@@ -42,9 +51,9 @@ export default function DashboardPage({
     .reduce((acc, a) => acc + a.items.reduce((sum, i) => sum + (i.weightUnit === "oz" ? i.weight : i.weight / 31.1035), 0), 0);
 
   const priceData = [
-    { name: "Gold", price: goldPrice, change: 1.25, unit: "oz" },
-    { name: "Silver", price: silverPrice, change: -0.45, unit: "oz" },
-    { name: "Platinum", price: platinumPrice, change: 2.10, unit: "oz" },
+    { name: "Gold", price: goldPrice, change: prices.goldChange, unit: "oz" },
+    { name: "Silver", price: silverPrice, change: prices.silverChange, unit: "oz" },
+    { name: "Platinum", price: platinumPrice, change: prices.platinumChange, unit: "oz" },
   ];
 
   const recentAssets = assets.slice(0, 5);

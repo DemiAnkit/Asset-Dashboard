@@ -17,12 +17,12 @@ type UseMetalPricesOptions = {
 };
 
 const CURRENT_MARKET_PRICES = {
-  gold: 2032.50,
-  silver: 22.85,
-  platinum: 972.00,
-  goldChange: 0.25,
-  silverChange: -0.15,
-  platinumChange: 0.42,
+  gold: 5142.70,
+  silver: 88.00,
+  platinum: 2154.00,
+  goldChange: 0.15,
+  silverChange: 0.28,
+  platinumChange: 0.35,
 };
 
 export function useMetalPrices({ 
@@ -96,13 +96,13 @@ export function useMetalPrices({
 
       setIsUsingRealData(false);
 
-      const goldVariation = (Math.random() - 0.5) * 3;
-      const silverVariation = (Math.random() - 0.5) * 0.15;
-      const platinumVariation = (Math.random() - 0.5) * 4;
+      const goldVariation = (Math.random() - 0.5) * 10;
+      const silverVariation = (Math.random() - 0.5) * 0.5;
+      const platinumVariation = (Math.random() - 0.5) * 8;
       
-      const newGold = Math.max(2000, Math.min(2100, CURRENT_MARKET_PRICES.gold + goldVariation));
-      const newSilver = Math.max(22, Math.min(24, CURRENT_MARKET_PRICES.silver + silverVariation));
-      const newPlatinum = Math.max(950, Math.min(1000, CURRENT_MARKET_PRICES.platinum + platinumVariation));
+      const newGold = Math.max(5000, Math.min(5300, CURRENT_MARKET_PRICES.gold + goldVariation));
+      const newSilver = Math.max(85, Math.min(92, CURRENT_MARKET_PRICES.silver + silverVariation));
+      const newPlatinum = Math.max(2100, Math.min(2200, CURRENT_MARKET_PRICES.platinum + platinumVariation));
 
       const goldChange = ((newGold - CURRENT_MARKET_PRICES.gold) / CURRENT_MARKET_PRICES.gold) * 100;
       const silverChange = ((newSilver - CURRENT_MARKET_PRICES.silver) / CURRENT_MARKET_PRICES.silver) * 100;
