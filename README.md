@@ -56,10 +56,12 @@ npm run dev
 ## Real-time Prices
 
 ### Default (Simulated Prices)
-The app works out of the box with realistic simulated prices:
-- Gold: ~$2,032/oz
-- Silver: ~$22.85/oz
-- Platinum: ~$972/oz
+The app works out of the box with realistic simulated prices based on current market rates:
+- Gold: ~$5,143/oz
+- Silver: ~$88/oz
+- Platinum: ~$2,154/oz
+
+Prices update every 30 seconds with realistic fluctuations.
 
 ### Live Market Data
 To get real prices, get a free API key:
